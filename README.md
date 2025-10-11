@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <p align="center">
 <img src="/src/frontend/static/icons/Hipster_HeroLogoMaroon.svg" width="300" alt="Online Boutique" />
 </p>
@@ -195,3 +196,6 @@ See the [Development guide](/docs/development-guide.md) to learn how to run and 
 ---
 
 This is not an official Google project.
+=======
+# microservice-app
+>>>>>>> 23638f0c471da6e7f42fd29e3a835e916c980dcc
