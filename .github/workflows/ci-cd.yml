@@ -27,7 +27,8 @@ jobs:
       - name: Build and push frontend image
         uses: docker/build-push-action@v6
         with:
-          context: .src/frontend/
+          context: src/frontend
+          file: src/frontend/Dockerfile
           push: true
           tags: subediamrit22/microservice-frontend:latest
 
