@@ -1,0 +1,117 @@
+version: '3.8'
+
+services:
+  frontend:
+    image: subediamrit22/microservice-frontend:latest
+    container_name: frontend
+    ports:
+      - "80:8080"
+    depends_on:
+      - adservice
+      - productcatalogservice
+    environment:
+      - AD_SERVICE_ADDR=adservice:9555
+      - PRODUCT_CATALOG_SERVICE_ADDR=productcatalogservice:3550
+    restart: always
+    networks:
+      - subedi
+
+  adservice:
+    image: subediamrit22/adservice:latest
+    container_name: adservice
+    ports:
+      - "9555:9555"
+    restart: always
+    networks:
+      - subedi
+
+  cartservice:
+    image: subediamrit22/cartservice:latest
+    container_name: cartservice
+    ports:
+      - "7070:7070"
+    restart: always
+    networks:
+      - subedi
+
+  checkoutservice:
+    image: subediamrit22/checkoutservice:latest
+    container_name: checkoutservice
+    ports:
+      - "5050:5050"
+    depends_on:
+      - paymentservice
+      - shippingservice
+    restart: always
+    networks:
+      - subedi
+
+  currencyservice:
+    image: subediamrit22/currencyservice:latest
+    container_name: currencyservice
+    ports:
+      - "7000:7000"
+    restart: always
+    networks:
+      - subedi
+
+  emailservice:
+    image: subediamrit22/emailservice:latest
+    container_name: emailservice
+    ports:
+      - "6060:6060"
+    restart: always
+    networks:
+      - subedi
+
+  loadgenerator:
+    image: subediamrit22/loadgenerator:latest
+    container_name: loadgenerator
+    depends_on:
+      - frontend
+    environment:
+      - FRONTEND_ADDR=frontend:8080
+    restart: always
+    networks:
+      - subedi
+
+  paymentservice:
+    image: subediamrit22/paymentservice:latest
+    container_name: paymentservice
+    ports:
+      - "50051:50051"
+    restart: always
+    networks:
+      - subedi
+
+  productcatalogservice:
+    image: subediamrit22/productcatalogservice:latest
+    container_name: productcatalogservice
+    ports:
+      - "3550:3550"
+    restart: always
+    networks:
+      - subedi
+
+  recommendationservice:
+    image: subediamrit22/recommendationservice:latest
+    container_name: recommendationservice
+    ports:
+      - "8081:8081"
+    restart: always
+    networks:
+      - subedi
+
+  shippingservice:
+    image: subediamrit22/shippingservice:latest
+    container_name: shippingservice
+    ports:
+      - "5000:5000"
+    restart: always
+    networks:
+      - subedi
+
+networks:
+  subedi:
+    name: subedi
+    driver: bridge
