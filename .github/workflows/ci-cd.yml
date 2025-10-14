@@ -307,7 +307,7 @@ jobs:
           tags: subediamrit22/shippingservice:latest
           
           
-  Deploy-wanderlust:
+  Deployment:
     runs-on: ubuntu-latest
     needs: shippingservice-build
     steps:
@@ -319,7 +319,7 @@ jobs:
           key: ${{ secrets.KEY }}
           port: ${{ secrets.PORT }}
           source: "docker-compose.yaml"
-          target: "/home/ubuntu"
+          target: "/home/vagrant"
 
       - name: Execute remote SSH commands
         uses: appleboy/ssh-action@v1
@@ -329,7 +329,7 @@ jobs:
           key: ${{ secrets.KEY }}
           port: ${{ secrets.PORT }}
           script: |
-            cd /home/ubuntu
+            cd /home/vagrant
             sudo docker compose pull
             sudo docker compose down
             sudo docker compose up -d
