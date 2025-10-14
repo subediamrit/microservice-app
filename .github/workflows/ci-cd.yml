@@ -318,7 +318,7 @@ jobs:
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.KEY }}
           port: ${{ secrets.PORT }}
-          source: "docker-compose.yaml"
+          source: "./docker-compose.yaml"
           target: "/home/vagrant"
 
       - name: Execute remote SSH commands
