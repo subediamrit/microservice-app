@@ -81,8 +81,8 @@ jobs:
       - name: Build and push image
         uses: docker/build-push-action@v6
         with:
-          context: src/cartservice
-          file: src/cartservice/Dockerfile
+          context: src/cartservice/src
+          file: src/cartservice/src/Dockerfile
           push: true
           tags: subediamrit22/cartservice:latest
 
